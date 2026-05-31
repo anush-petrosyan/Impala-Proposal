@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impala Creative Agency — US-Quality Marketing</title>
+
+<style>
+@font-face {
+  font-family: 'Acumin';
+  src: url("Fonts/Subtexts_AcuminVariableConcept.otf") format('opentype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange: #E84A0C;
+  --orange-light: #FF6B35;
+  --orange-dim: rgba(232, 74, 12, 0.14);
+  --orange-glow: rgba(232, 74, 12, 0.28);
+  --ink: #0A0A09;
+  --surface: #111110;
+  --surface-2: #181816;
+  --surface-3: #232320;
+  --border: rgba(255,255,255,0.07);
+  --border-warm: rgba(255,255,255,0.10);
+  --border-active: rgba(232, 74, 12, 0.4);
+  --text: #F2EFE8;
+  --text-muted: #888880;
+  --text-soft: #C4C0B5;
+  --sans: 'Acumin', 'Helvetica Neue', Arial, sans-serif;
+  --radius: 12px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--ink);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ──────────────────────────────────────
+   NAV
+────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 48px;
+  background: rgba(10,10,9,0.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  transition: padding 0.3s ease;
+}
+nav.scrolled { padding: 8px 48px; }
+
+.nav-logo img {
+  height: 100px;
+  width: auto;
+  display: block;
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--orange);
+  color: white;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 11px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+.nav-cta:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+/* ──────────────────────────────────────
+   HERO
+────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("Background_images/BW image.jpg");
+  background-size: cover;
+  background-position: center 35%;
+  filter: brightness(0.62) contrast(1.05);
+  transform: scale(1.04);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.04); }
+  to   { transform: scale(1.10); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(10,10,9,0.55) 0%,
+    rgba(10,10,9,0.22) 45%,
+    rgba(232,74,12,0.04) 70%,
+    rgba(10,10,9,0.80) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 160px 48px 100px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-left {}
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  animation: fadeUp 0.7s 1s ease forwards;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.2s ease forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--orange);
+  flex-shrink: 0;
+}
+
+.hero-h1 {
+  font-family: var(--sans);
+  font-size: clamp(40px, 5.8vw, 78px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 28px;
+  max-width: 740px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.4s ease forwards;
+}
+.hero-h1 .accent { color: var(--orange); }
+
+.hero-sub {
+  font-size: clamp(16px, 1.8vw, 19px);
+  font-weight: 300;
+  color: var(--text-soft);
+  max-width: 500px;
+  line-height: 1.75;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.6s ease forwards;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.8s ease forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--orange);
+  color: white;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 16px 32px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 24px rgba(232,74,12,0.4);
+}
+.btn-primary:hover {
+  background: var(--orange-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(232,74,12,0.5);
+}
+
+.btn-ghost {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-soft);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover { color: var(--orange); border-color: var(--orange); }
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hero-stat {
+  background: rgba(18,18,16,0.75);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(232,74,12,0.2);
+  border-radius: 12px;
+  padding: 22px 18px 18px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, background 0.25s;
+}
+.hero-stat:hover {
+  border-color: rgba(232,74,12,0.5);
+  background: rgba(232,74,12,0.06);
+}
+.hero-stat::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--orange), transparent);
+  opacity: 0.6;
+}
+
+.hero-stat-num {
+  font-family: var(--sans);
+  font-weight: 900;
+  font-size: 28px;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 6px;
+  letter-spacing: -0.03em;
+}
+.hero-stat-num span {
+  color: var(--orange);
+}
+.hero-stat-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ──────────────────────────────────────
+   PHOTO BAND (between hero and why)
+────────────────────────────────────── */
+.photo-band {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 340px;
+  overflow: hidden;
+  gap: 2px;
+  background: var(--ink);
+}
+
+.photo-band-img {
+  overflow: hidden;
+  position: relative;
+}
+
+.photo-band-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.photo-band-img:hover img { transform: scale(1.04); }
+
+.photo-band-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,9,0.12);
+  pointer-events: none;
+}
+
+/* ──────────────────────────────────────
+   SECTION COMMON
+────────────────────────────────────── */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 92px 48px;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+.section-tag::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--orange);
+}
+
+.section-title {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(28px, 3.8vw, 46px);
+  letter-spacing: -0.025em;
+  color: var(--text);
+  line-height: 1.12;
+  margin-bottom: 14px;
+}
+.section-title .accent { color: var(--orange); }
+
+.section-sub {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-muted);
+  max-width: 500px;
+  line-height: 1.75;
+  margin-bottom: 52px;
+}
+
+/* ──────────────────────────────────────
+   WHY SECTION
+────────────────────────────────────── */
+.why-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.why-card {
+  background: var(--surface-2);
+  padding: 40px 28px 36px;
+  position: relative;
+  transition: background 0.25s;
+  overflow: hidden;
+}
+.why-card:hover { background: var(--surface-3); }
+
+.why-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.why-card:hover::after { transform: scaleX(1); }
+
+.why-num {
+  font-size: 44px;
+  font-weight: 900;
+  color: var(--orange);
+  line-height: 1;
+  margin-bottom: 18px;
+  letter-spacing: -0.03em;
+  opacity: 0.9;
+}
+
+.why-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.why-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* ──────────────────────────────────────
+   RESULTS SECTION
+────────────────────────────────────── */
+.results-section { background: var(--ink); }
+
+.results-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: stretch;
+}
+
+.result-items { display: flex; flex-direction: column; height: 100%; }
+
+.result-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.result-card.visible { opacity: 1; transform: translateY(0); }
+.result-card:first-child { padding-top: 0; }
+
+.result-bar {
+  flex-shrink: 0;
+  width: 3px;
+  align-self: stretch;
+  min-height: 44px;
+  background: linear-gradient(180deg, var(--orange) 0%, rgba(232,74,12,0.15) 100%);
+  border-radius: 2px;
+}
+
+.result-num {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 24px;
+  color: var(--text);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.result-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.result-photo {
+  margin-top: 24px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  flex: 1;
+  min-height: 200px;
+}
+.result-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.result-photo:hover img { transform: scale(1.03); }
+
+/* Testimonials side */
+.testimonials-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.testimonial-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 22px 20px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.2s;
+}
+.testimonial-card.visible { opacity: 1; transform: translateY(0); }
+.testimonial-card:hover { border-color: var(--border-active); }
+
+.testimonial-card::before {
+  content: '"';
+  font-family: var(--sans);
+  font-weight: 900;
+  font-size: 72px;
+  color: var(--orange-dim);
+  position: absolute;
+  top: -4px; right: 14px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.t-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  background: var(--orange-dim);
+  padding: 3px 8px;
+  border-radius: 3px;
+  margin-bottom: 11px;
+}
+
+.t-text {
+  font-size: 12.5px;
+  font-weight: 300;
+  color: var(--text-soft);
+  font-style: italic;
+  line-height: 1.65;
+  margin-bottom: 13px;
+}
+.t-text a { color: var(--orange); text-decoration: none; }
+.t-text a:hover { text-decoration: underline; }
+
+.t-author { font-size: 13px; font-weight: 700; color: var(--text); }
+.t-role   { font-size: 11px; font-weight: 300; color: var(--text-muted); }
+
+/* ──────────────────────────────────────
+   PHOTO ACCENT ROW — vertical portrait strip
+────────────────────────────────────── */
+.photo-accent {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  height: 480px;
+  gap: 2px;
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.photo-accent-cell {
+  overflow: hidden;
+  position: relative;
+}
+
+.photo-accent-cell img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.photo-accent-cell:hover img { transform: scale(1.04); }
+
+/* ──────────────────────────────────────
+   PRICING SECTION
+────────────────────────────────────── */
+.pricing-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.pricing-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 30px 26px;
+  position: relative;
+  transition: border-color 0.25s, transform 0.25s;
+  overflow: hidden;
+}
+.pricing-card:hover {
+  border-color: var(--border-active);
+  transform: translateY(-4px);
+}
+
+.pricing-card.featured {
+  border-color: var(--orange);
+  background: linear-gradient(150deg, rgba(232,74,12,0.09) 0%, var(--surface-2) 55%);
+}
+
+.featured-badge {
+  position: absolute;
+  top: 14px; right: 14px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: white;
+  background: var(--orange);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.pricing-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.pricing-desc {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 18px;
+  min-height: 34px;
+}
+
+.pricing-divider {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 18px;
+}
+
+.pricing-price {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+.pricing-price .from {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-muted);
+  margin-right: 3px;
+}
+
+.pricing-period {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.pricing-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pricing-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--text-soft);
+  line-height: 1.45;
+}
+.pricing-features li::before {
+  content: '✓';
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.pricing-note {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-muted);
+}
+.pricing-note a { color: var(--orange); text-decoration: none; }
+.pricing-note a:hover { text-decoration: underline; }
+
+/* ──────────────────────────────────────
+   HOW WE WORK
+────────────────────────────────────── */
+.process-section { background: var(--ink); }
+
+.process-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+  margin-bottom: 64px;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 27px;
+  left: calc(12.5% + 10px);
+  right: calc(12.5% + 10px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--orange), rgba(232,74,12,0.15) 70%, transparent);
+}
+
+.process-step {
+  padding: 0 16px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.process-step.visible { opacity: 1; transform: translateY(0); }
+
+.step-num {
+  width: 54px; height: 54px;
+  border: 1px solid var(--border-active);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--orange);
+  margin-bottom: 20px;
+  background: var(--surface-2);
+  position: relative;
+  z-index: 1;
+}
+
+.step-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.step-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* ──────────────────────────────────────
+   ABOUT SECTION
+────────────────────────────────────── */
+.about-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.about-img-wrap {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+
+.about-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.about-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+.about-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 28px;
+}
+.about-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-soft);
+  font-weight: 300;
+  line-height: 1.5;
+}
+.about-list li::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--orange);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+/* ──────────────────────────────────────
+   CTA SECTION
+────────────────────────────────────── */
+.cta-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.cta-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("Images/DSC07081 copy.jpg");
+  background-size: cover;
+  background-position: center 30%;
+  filter: brightness(0.22) saturate(0.6);
+}
+
+.cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10,10,9,0.88) 0%,
+    rgba(232,74,12,0.06) 100%
+  );
+}
+
+.cta-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 120px 48px;
+}
+
+.cta-title {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(30px, 4.8vw, 56px);
+  letter-spacing: -0.025em;
+  color: var(--text);
+  line-height: 1.12;
+  margin-bottom: 18px;
+}
+.cta-title .accent { color: var(--orange); }
+
+.cta-sub {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 44px;
+}
+
+.cta-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--orange);
+  color: white;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 18px 40px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 8px 32px rgba(232,74,12,0.4);
+  letter-spacing: 0.01em;
+}
+.btn-large:hover {
+  background: var(--orange-light);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(232,74,12,0.52);
+}
+
+.cta-email {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.cta-email a { color: var(--orange); text-decoration: none; }
+.cta-email a:hover { text-decoration: underline; }
+
+/* ──────────────────────────────────────
+   FOOTER
+────────────────────────────────────── */
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 36px 48px;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-logo img {
+  height: 100px;
+  width: auto;
+  display: block;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer-links a {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--orange); }
+
+.footer-copy { font-size: 11px; color: var(--text-muted); }
+
+/* ──────────────────────────────────────
+   SCROLL REVEAL
+────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ──────────────────────────────────────
+   RESPONSIVE
+────────────────────────────────────── */
+@media (max-width: 960px) {
+  nav { padding: 16px 24px; }
+  nav.scrolled { padding: 12px 24px; }
+  .hero-content {
+    grid-template-columns: 1fr;
+    padding: 128px 24px 72px;
+    gap: 32px;
+  }
+  .hero-right { max-width: 480px; }
+  .hero-stats { grid-template-columns: repeat(4, 1fr); }
+  .hero-stat:first-child       { border-radius: 10px 0 0 10px; }
+  .hero-stat:nth-child(2)      { border-radius: 0; }
+  .hero-stat:nth-child(3)      { border-radius: 0; }
+  .hero-stat:last-child        { border-radius: 0 10px 10px 0; }
+  .section { padding: 72px 24px; }
+  .photo-band { height: 240px; }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .results-layout { grid-template-columns: 1fr; gap: 40px; }
+  .pricing-grid { grid-template-columns: 1fr 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .process-steps::before { display: none; }
+  .about-layout { grid-template-columns: 1fr; gap: 40px; }
+  .photo-accent { grid-template-columns: repeat(3, 1fr); height: 360px; }
+  .cta-inner { padding: 80px 24px; }
+  footer { padding: 28px 24px; }
+}
+
+@media (max-width: 600px) {
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .hero-stat { border-radius: 0 !important; }
+  .hero-stat:first-child       { border-radius: 10px 0 0 0 !important; }
+  .hero-stat:nth-child(2)      { border-radius: 0 10px 0 0 !important; }
+  .hero-stat:nth-child(3)      { border-radius: 0 0 0 10px !important; }
+  .hero-stat:last-child        { border-radius: 0 0 10px 0 !important; }
+  .why-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .photo-band { grid-template-columns: 1fr 1fr; }
+  .photo-band-img:last-child { display: none; }
+  nav { padding: 14px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="main-nav">
+  <div class="nav-logo">
+    <img src="Logos_Icons_textmark/Impala logo_orange.png" alt="Impala Creative Agency"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span style="display:none;font-weight:800;font-size:24px;color:#E84A0C;font-family:var(--sans)">impala</span>
+  </div>
+  <a class="nav-cta" href="https://calendly.com/anush-impala-agency/30min" target="_blank" rel="noopener">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Book a free call
+  </a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Startups · SaaS · Fintech · D2C · Consultants · Founders</div>
+      <h1 class="hero-h1">
+        US-quality marketing.<br>
+        <span class="accent">Half the agency cost.</span>
+      </h1>
+      <p class="hero-sub">
+        A 7-person creative &amp; performance team built for B2B, tech, and growth-stage brands — wherever you are in the world.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://calendly.com/anush-impala-agency/30min" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book a free 30-min call
+        </a>
+        <a class="btn-ghost" href="#pricing">See pricing →</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">7.4<span>×</span></div>
+          <div class="hero-stat-label">ROAS · paid ads</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">184</div>
+          <div class="hero-stat-label">B2B leads · 75% qualified</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">1,300<span>%</span></div>
+          <div class="hero-stat-label">LinkedIn growth · organic</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">90<span>+</span></div>
+          <div class="hero-stat-label">Brands served · worldwide</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PHOTO BAND ═══ -->
+<div class="photo-band">
+  <div class="photo-band-img">
+    <img src="Images/DSC07562 copy.jpg" alt="Impala team" loading="lazy" style="object-position: center 55%;">
+  </div>
+  <div class="photo-band-img">
+    <img src="Images/DSC07571 copy 4.jpg" alt="Impala workspace" loading="lazy" style="object-position: center center;">
+  </div>
+  <div class="photo-band-img">
+    <img src="Images/DSC07135 copy.jpg" alt="Impala team session" loading="lazy" style="object-position: center 40%;">
+  </div>
+</div>
+
+<!-- ═══ WHY IMPALA ═══ -->
+<div class="why-section">
+  <div class="section">
+    <div class="section-tag reveal">Why Impala</div>
+    <h2 class="section-title reveal">The unfair <span class="accent">advantage</span><br>you've been missing.</h2>
+    <p class="section-sub reveal">Most agencies charge for overhead you never see. We're lean, remote-native, and built to move at the speed of modern business.</p>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-num">½</div>
+        <div class="why-title">Half the cost, full quality</div>
+        <div class="why-desc">Armenia-based team, US-standard deliverables. Roughly 40–50% lower retainers than a comparable US or EU agency — without sacrificing a single detail.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">✦</div>
+        <div class="why-title">High quality &amp; fast delivery</div>
+        <div class="why-desc">We treat every project like it's our own brand. Tight timelines, meticulous output, and a team that actually cares about the result — not just the brief.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">⟳</div>
+        <div class="why-title">Responsive &amp; timezone-friendly</div>
+        <div class="why-desc">We've worked with clients across the US, Europe, and the Middle East. Async by default, available when it matters — no friction, no overhead.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">AI</div>
+        <div class="why-title">AI-integrated workflow</div>
+        <div class="why-desc">Faster production, sharper iteration. AI video and visuals are built into our standard process — not a future promise or a premium add-on.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ RESULTS + TESTIMONIALS ═══ -->
+<section class="results-section">
+  <div class="section">
+    <div class="section-tag reveal">Documented results</div>
+    <h2 class="section-title reveal">Numbers clients<br>actually <span class="accent">remember.</span></h2>
+    <p class="section-sub reveal">Every figure below is real and attributable.</p>
+
+    <div class="results-layout">
+      <div class="result-items" style="gap:0">
+        <div class="result-card">
+          <div class="result-bar"></div>
+          <div>
+            <div class="result-num">$39,000 ROI</div>
+            <div class="result-desc">For an Armenian plastic surgeon — $5,300 ad spend. 7.4× return on paid ads.</div>
+          </div>
+        </div>
+        <div class="result-card">
+          <div class="result-bar"></div>
+          <div>
+            <div class="result-num">184 qualified B2B leads</div>
+            <div class="result-desc">For a fintech startup — 75% qualification rate on $2,086 spend over 5 months.</div>
+          </div>
+        </div>
+        <div class="result-card">
+          <div class="result-bar"></div>
+          <div>
+            <div class="result-num">1,300%+ LinkedIn growth</div>
+            <div class="result-desc">Organic audience growth for a US-based venture platform. Zero ad spend.</div>
+          </div>
+        </div>
+        <div class="result-card">
+          <div class="result-bar"></div>
+          <div>
+            <div class="result-num">323 startups attracted</div>
+            <div class="result-desc">To a major international startup festival in 45 days via paid Meta ads.</div>
+          </div>
+        </div>
+        <div class="result-card">
+          <div class="result-bar"></div>
+          <div>
+            <div class="result-num">19 apartment sales</div>
+            <div class="result-desc">Only with Meta ads for $3,081 spend over one and a half years in Yerevan.</div>
+          </div>
+        </div>
+        <div class="result-card">
+          <div class="result-bar"></div>
+          <div>
+            <div class="result-num">Full double bookings</div>
+            <div class="result-desc">Restaurant-complex in Byurakan, Armenia fully booked with a pre-March 8 campaign.</div>
+          </div>
+        </div>
+        <div class="result-photo reveal">
+          <img src="Images/DSC07162 copy.jpg" alt="Impala creative process" loading="lazy">
+        </div>
+      </div>
+
+      <div class="testimonials-col">
+        <div class="testimonial-card">
+          <span class="t-tag">Venture · US</span>
+          <p class="t-text">"Our LinkedIn following grew by more than 1,300% organically — from a small local audience to an international community across the US, Armenia, India, and the UAE. This growth directly supported our ability to attract high-quality startups and investors."</p>
+          <div class="t-author">Avag Simonyan</div>
+          <div class="t-role">Managing Partner, Triple S Ventures</div>
+        </div>
+        <div class="testimonial-card">
+          <span class="t-tag">Fintech · Armenia</span>
+          <p class="t-text">"At ITF, we value partners who move as fast as fintech — and Impala does exactly that. Innovative, energetic, and highly professional, they bring fresh ideas and real impact to every project."</p>
+          <div class="t-author">Artur Hayrapetyan</div>
+          <div class="t-role">CEO, itf LLC</div>
+        </div>
+        <div class="testimonial-card">
+          <span class="t-tag">Community · Germany</span>
+          <p class="t-text">"In today's market, especially with AI accelerating businesses at an incredible pace, it's essential to work with partners who can keep up. That's exactly what we found with Impala. They deliver fast, high-quality work at a fair price — a combination that is truly valuable in Europe today."</p>
+          <div class="t-author">Vardan Galstyan</div>
+          <div class="t-role">Founder, <a href="https://innergarden.community/en" target="_blank" rel="noopener">innergarden.community</a></div>
+        </div>
+        <div class="testimonial-card">
+          <span class="t-tag">Personal Brand · UAE</span>
+          <p class="t-text">"What impressed me most was how well they understood my vision and translated it into a brand that truly feels like me. They delivered everything exactly on time, which says a lot about how they respect their clients."</p>
+          <div class="t-author">Bassam Nader</div>
+          <div class="t-role">Founder, Master Speak — Dubai, UAE</div>
+        </div>
+        <div class="testimonial-card">
+          <span class="t-tag">Real Estate · Armenia</span>
+          <p class="t-text">"We have been working with Impala since the very beginning of GTB Holdings in 2022, and honestly, it has never felt like a typical client-agency relationship. From our first logo design to SMM, print materials, expos, and major events, Impala has been with us through almost every important stage of our growth. What I appreciate most is that Impala is always there — fast, creative, supportive, and ready to find a solution no matter the situation. For us, they are not just a marketing agency, but a trusted team and friends we are happy to continue growing with."</p>
+          <div class="t-author">Tehmina Vardanyan</div>
+          <div class="t-role">Deputy Director, GTB Holdings LLC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PHOTO ACCENT ═══ -->
+<div class="photo-accent">
+  <div class="photo-accent-cell">
+    <img src="Images/DSC07149 copy.jpg" alt="Anush, founder" loading="lazy" style="object-position: center 20%;">
+  </div>
+  <div class="photo-accent-cell">
+    <img src="Images/DSC07681 copy.jpg" alt="Impala team content creation" loading="lazy" style="object-position: center top;">
+  </div>
+  <div class="photo-accent-cell">
+    <img src="Images/DSC07434 copy.jpg" alt="Impala team focused" loading="lazy" style="object-position: center 15%;">
+  </div>
+  <div class="photo-accent-cell">
+    <img src="Images/DSC07324 copy.jpg" alt="Impala team" loading="lazy" style="object-position: center 18%;">
+  </div>
+  <div class="photo-accent-cell">
+    <img src="Images/DSC07658 copy.jpg" alt="Impala team working" loading="lazy" style="object-position: center 20%;">
+  </div>
+  <div class="photo-accent-cell">
+    <img src="Images/DSC07273 copy.jpg" alt="Impala team" loading="lazy" style="object-position: center 12%;">
+  </div>
+</div>
+
+<!-- ═══ PRICING ═══ -->
+<div class="pricing-section" id="pricing">
+  <div class="section">
+    <div class="section-tag reveal">Transparent pricing</div>
+    <h2 class="section-title reveal">No surprises.<br><span class="accent">Just results.</span></h2>
+    <p class="section-sub reveal">Starting rates below. Every engagement is scoped to your goals — let's talk numbers on the call.</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-name">SMM Retainer</div>
+        <div class="pricing-desc">Content creation, scheduling, and community management.</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-price"><span class="from">from</span>$1,200</div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>Monthly content calendar</li>
+          <li>Branded post design</li>
+          <li>Scheduling &amp; publishing</li>
+          <li>Monthly performance report</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card featured reveal">
+        <div class="featured-badge">Most popular</div>
+        <div class="pricing-name">SMM + Paid Ads</div>
+        <div class="pricing-desc">Full-funnel management — content, ads, and optimization.</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-price"><span class="from">from</span>$1,800</div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>Everything in SMM Retainer</li>
+          <li>Paid ad campaign management</li>
+          <li>A/B testing &amp; optimization</li>
+          <li>Bi-weekly performance calls</li>
+          <li>AI visuals included</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card reveal">
+        <div class="pricing-name">LinkedIn B2B</div>
+        <div class="pricing-desc">LinkedIn management for lead generation with LinkedIn advertising and brand authority.</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-price"><span class="from">from</span>$900</div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>Page optimization</li>
+          <li>Thought-leadership content</li>
+          <li>Audience growth strategy</li>
+          <li>LinkedIn ad campaigns</li>
+          <li>Lead tracking dashboard</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card reveal">
+        <div class="pricing-name">AI Brand Commercials</div>
+        <div class="pricing-desc">3 high-production AI-generated brand video reels — ideal for brands with physical products.</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-price"><span class="from">from</span>$1,500</div>
+        <div class="pricing-period">one-time · 3 videos</div>
+        <ul class="pricing-features">
+          <li>3 × 15–30s video reels</li>
+          <li>Script &amp; storyboard</li>
+          <li>Product images transformed into video</li>
+          <li>2 revision rounds</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card reveal">
+        <div class="pricing-name">Branding &amp; Identity</div>
+        <div class="pricing-desc">Full brand system — logo, colors, typography, and guidelines.</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-price"><span class="from">from</span>$2,500</div>
+        <div class="pricing-period">one-time</div>
+        <ul class="pricing-features">
+          <li>Logo suite (3 lockups)</li>
+          <li>Color &amp; type system</li>
+          <li>Brand guidelines PDF</li>
+          <li>Social media kit</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card reveal">
+        <div class="pricing-name">AI Visuals Add-On</div>
+        <div class="pricing-desc">Ongoing AI-generated visuals layered onto any retainer.</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-price"><span class="from">+</span>$300</div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>8–12 AI images/month</li>
+          <li>Brand-consistent style</li>
+          <li>Unique, non-stock assets</li>
+          <li>Pairs with any retainer</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="pricing-note reveal">
+      Not sure which fits? <a href="https://calendly.com/anush-impala-agency/30min" target="_blank" rel="noopener">Book a free call</a> — we'll scope it together with no obligation.
+    </p>
+  </div>
+</div>
+
+<!-- ═══ HOW WE WORK ═══ -->
+<section class="process-section">
+  <div class="section">
+    <div class="section-tag reveal">How it works</div>
+    <h2 class="section-title reveal">From first call to<br><span class="accent">live results</span> — fast.</h2>
+    <p class="section-sub reveal" style="margin-bottom: 52px;">The process is the same for retainers and project work. Here's what to expect.</p>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Discovery call</div>
+        <div class="step-desc">30 minutes. We learn your goals, audience, and budget — no pitch deck, just an honest conversation.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Strategy &amp; proposal</div>
+        <div class="step-desc">Within 3 days you receive a tailored scope, timeline, and pricing. No vague retainers or hidden fees.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Visual style &amp; strategy prep</div>
+        <div class="step-desc">10–14 days to lock the creative direction. For branding: 3–4 weeks with multiple drafts and check-ins. For AI commercials: 2 weeks.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Launch &amp; optimize</div>
+        <div class="step-desc">For retainers: first month's calendar goes live after direction is confirmed. For projects: final feedback round and delivery of all assets.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<div class="about-section">
+  <div class="section">
+    <div class="about-layout">
+      <div>
+        <div class="section-tag reveal">About us</div>
+        <h2 class="section-title reveal">A tight team.<br><span class="accent">Big ambitions.</span></h2>
+        <p class="section-sub reveal" style="margin-bottom: 0;">We're 7 people based in Yerevan, Armenia — founded in 2022. 90+ brands served across the US, Europe, the Middle East, and Armenia. No bloat, no middlemen, just people who care about your numbers.</p>
+        <ul class="about-list reveal">
+          <li>Specialists in paid media, social, brand, and AI content production</li>
+          <li>Served B2B, fintech, healthcare, venture, education, entertainment, and HoReCa brands</li>
+          <li>Built for remote work — cross-timezone, documented, async-first</li>
+          <li>AUA-educated founder with US-market fluency</li>
+        </ul>
+      </div>
+      <div class="about-img-wrap reveal">
+        <img src="Images/DSC07259 copy.jpg" alt="Impala team session" loading="lazy">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-inner">
+    <div class="section-tag reveal" style="justify-content:center;margin-bottom:20px">Let's talk</div>
+    <h2 class="cta-title reveal">
+      Ready to grow<br><span class="accent">without overpaying?</span>
+    </h2>
+    <p class="cta-sub reveal">
+      30-minute call. No pitch deck. Just an honest conversation about what you're building and whether we're the right fit.
+    </p>
+    <div class="cta-buttons reveal">
+      <a class="btn-large" href="https://calendly.com/anush-impala-agency/30min" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book a free 30-min call
+      </a>
+      <p class="cta-email">Or reach out: <a href="mailto:anush@impala-agency.com">anush@impala-agency.com</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="Logos_Icons_textmark/Impala logo_orange.png" alt="Impala Creative Agency"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span style="display:none;font-weight:800;font-size:22px;color:#E84A0C">impala</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://impala-agency.com" target="_blank" rel="noopener">impala-agency.com</a>
+      <a href="https://behance.net/impala-agency" target="_blank" rel="noopener">behance</a>
+      <a href="mailto:anush@impala-agency.com">anush@impala-agency.com</a>
+      <a href="https://calendly.com/anush-impala-agency/30min" target="_blank" rel="noopener">Book a call →</a>
+    </div>
+    <div class="footer-copy">© 2025 Impala Creative Agency · Yerevan, Armenia</div>
+  </div>
+</footer>
+
+<script>
+  /* Nav shrink on scroll */
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* Scroll reveal */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const delay = parseInt(el.dataset.delay || 0);
+        setTimeout(() => el.classList.add('visible'), delay);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+  /* Stagger children in grids */
+  document.querySelectorAll('.why-grid, .testimonials-col, .result-items, .pricing-grid, .process-steps').forEach(parent => {
+    const items = parent.querySelectorAll('.why-card, .testimonial-card, .result-card, .pricing-card, .process-step');
+    items.forEach((item, i) => { item.dataset.delay = i * 75; });
+  });
+
+  document.querySelectorAll('.reveal, .result-card, .testimonial-card, .process-step').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
